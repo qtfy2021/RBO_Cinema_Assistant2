@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBO Cinema Guide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>RBO Cinema Guide</h1>
+            <p class="caption">Christmas in cinemas · University campaign prototype</p>
+            <p class="intro">New to ballet? In <strong>The Nutcracker</strong>, a Christmas present comes to life.
+                Clara's journey from her family party to the Kingdom of Sweets is easy to follow through the dancing.</p>
+            <a href="https://cinemas.rbo.org.uk/?title=the-nutcracker" target="_blank" class="link-btn">Find The Nutcracker in cinemas</a>
+        </header>
+
+        <section class="explore-section">
+            <h2 class="section-title" onclick="toggleSection('explore-body')">Explore a production ▾</h2>
+            <div id="explore-body" class="section-body">
+                <label for="film-select">Production</label>
+                <select id="film-select"></select>
+                <div id="film-details"></div>
+            </div>
+        </section>
+
+        <section class="screening-section">
+            <h2 class="section-title" onclick="toggleSection('screening-body')">Find a screening ▾</h2>
+            <div id="screening-body" class="section-body">
+                <div class="form-row">
+                    <label><input type="radio" name="mode" value="listings" checked> Cinema listings</label>
+                    <label><input type="radio" name="mode" value="demo"> Campaign demo</label>
+                </div>
+                <div class="form-row">
+                    <label for="screening-film">Which production?</label>
+                    <select id="screening-film"></select>
+                </div>
+                <div class="form-row">
+                    <label for="location-input">UK town or postcode</label>
+                    <input type="text" id="location-input" placeholder="e.g. London, Colchester or Oxford">
+                </div>
+                <div class="form-row two-col">
+                    <div>
+                        <label for="people-input">People in total</label>
+                        <input type="number" id="people-input" min="1" max="100" value="2">
+                    </div>
+                    <div>
+                        <label for="children-input">Children in the group</label>
+                        <input type="number" id="children-input" min="0" max="100" value="0">
+                    </div>
+                </div>
+                <div class="form-row two-col">
+                    <div>
+                        <label for="from-date">From</label>
+                        <input type="date" id="from-date">
+                    </div>
+                    <div>
+                        <label for="until-date">Until</label>
+                        <input type="date" id="until-date">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label for="period-select">Preferred start time</label>
+                    <select id="period-select">
+                        <option>Any time</option>
+                        <option>Before noon</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                    </select>
+                </div>
+                <button id="find-screenings-btn" class="submit-btn">Find screenings</button>
+                <div id="screening-results"></div>
+            </div>
+        </section>
+
+        <section class="chat-section">
+            <h2>Ask the cinema guide</h2>
+            {% if api_key_configured %}
+            <p class="caption">Tell me what you enjoy, who's coming, and when and where you'd like to go.</p>
+            {% else %}
+            <p class="info-msg">Use the production guide and screening search above. Free-text chat requires a configured GLM key.</p>
+            {% endif %}
+        </section>
+
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>About the guide</h3>
+                <p>The Christmas programme features The Nutcracker. Ask about other productions by name.</p>
+                <p class="caption">Venue listings cover selected performances in Sidcup (London) and Colchester.
+                    The campaign demo uses fictional screenings and prices.</p>
+            </div>
+            <hr>
+            <div class="sidebar-section">
+                <h3>Chat history</h3>
+                <button id="new-conversation-btn" class="sidebar-btn">New conversation</button>
+                <button id="clear-chat-btn" class="sidebar-btn">Clear current chat</button>
+                <div id="session-list"></div>
+            </div>
+        </aside>
+
+        <section class="chat-messages" id="chat-messages"></section>
+
+        {% if api_key_configured %}
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="e.g. Two of us in London this Sunday afternoon. We love fairy tales.">
+            <button id="chat-send-btn">Send</button>
+        </div>
+        {% endif %}
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

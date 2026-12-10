@@ -1,6 +1,6 @@
 # RBO Cinema Guide
 
-圣诞活动的英文影院客服原型。沿用 Streamlit、GLM 工具调用和原有的虚构影院数据。普通推荐优先考虑《胡桃夹子》。点名咨询、明确要求其他类型或比较剧目时，才使用其他八部作品的资料。剧目资料和影院排片分别维护。
+圣诞活动的英文影院客服原型。使用 Flask 框架、GLM 工具调用和原有的虚构影院数据。普通推荐优先考虑《胡桃夹子》。点名咨询、明确要求其他类型或比较剧目时，才使用其他八部作品的资料。剧目资料和影院排片分别维护。
 
 ## 启动
 
@@ -8,16 +8,16 @@
 
 ```sh
 python -m pip install -r requirements.txt
-python -m streamlit run app.py
+python app.py
 ```
 
-复制 .streamlit/secrets.toml.example 为同目录下的 secrets.toml，填入自己的 ZHIPU_API_KEY，可启用英文自由对话。也支持同名环境变量。无密钥时仍可展开 Explore a production 与 Find a screening。部署到 Streamlit 后可将应用 URL 放入活动页的按钮或 iframe。Windows 若缺少时区数据库，请安装 requirements.txt 中的 tzdata。
+设置环境变量 `ZHIPU_API_KEY` 可启用英文自由对话。无密钥时仍可使用 Explore a production 与 Find a screening。Windows 若缺少时区数据库，请安装 requirements.txt 中的 tzdata。
 
 ## 课堂演示
 
-- 推荐理由：问 “I’ve never seen a ballet. My sister and I love Christmas music. What would you recommend?”
+- 推荐理由：问 "I've never seen a ballet. My sister and I love Christmas music. What would you recommend?"
 - 真实订票跳转：在 Find a screening 里选 Cinema listings、The Nutcracker、Colchester、2 人，起止日期都选 2026-12-20，选择 Afternoon。结果进入 Firstsite 对应该场的订票页。日期已过时，系统会过滤旧场次。
-- 追问其他剧目：问 “How is Manon different from The Nutcracker?”，再问 “How long is Manon?”。询问本地场次时才转入排片查询。
+- 追问其他剧目：问 "How is Manon different from The Nutcracker?"，再问 "How long is Manon?"。询问本地场次时才转入排片查询。
 - 原活动页演示：选择 Campaign demo、Oxford、3 人，查询 2026-12-13 至 2026-12-20。场次、影院名和团体估价均为虚构。日后重演可在启动前设置环境变量 DEMO_TODAY=2026-12-10。固定日期只用于课堂演示。
 
 ## 数据维护
